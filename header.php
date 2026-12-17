@@ -10,7 +10,7 @@
     <div class="sticky top-0 z-30 shadow-lg">
         <header class="bg-stone-900 border-b-4 border-amber-400">
             <div class="max-w-5xl mx-auto px-4 py-4 text-center">
-                <h1 class="text-3xl font-black uppercase tracking-widest text-amber-400">☕ <?= htmlspecialchars($cafeName) ?></h1>
+                <h1 class="text-3xl font-black uppercase tracking-widest text-amber-400"><?= htmlspecialchars($cafeName) ?></h1>
             </div>
         </header>
         <div class="bg-stone-800 border-b border-stone-700">
@@ -21,4 +21,4 @@
             </div>
         </div>
     </div>
-    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-8">
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 pt-8 pb-28">
