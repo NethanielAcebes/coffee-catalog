@@ -63,22 +63,25 @@ require 'header.php';
 ?>
 
 <section class="text-center mb-8">
-    <h2 class="text-4xl font-black uppercase tracking-widest">Menu</h2>
-    <p class="mt-2 text-stone-400">16 oz <?= formatPeso(79) ?> &nbsp;|&nbsp; 22 oz <?= formatPeso(109) ?></p>
+    <h2 class="skew-box font-display text-6xl sm:text-7xl text-white"><span>Menu</span></h2>
+    <p class="mt-3 font-tech text-sm text-neutral-400">16 OZ <span class="text-yellow-400"><?= formatPeso(79) ?></span> // 22 OZ <span class="text-yellow-400"><?= formatPeso(109) ?></span></p>
 </section>
 
-<nav class="flex justify-center gap-3 mb-10">
+<nav class="flex justify-center gap-4 mb-10">
     <?php foreach ($types as $type): ?>
-        <a href="?type=<?= $type ?>" class="px-5 py-2 rounded-full text-sm font-semibold border transition <?= $selected === $type ? "bg-amber-400 text-stone-900 border-amber-400" : "border-stone-600 text-stone-300 hover:border-amber-400 hover:text-amber-400" ?>"><?= $type ?></a>
+        <a href="?type=<?= $type ?>" class="skew-box font-display text-lg px-7 py-1 border-2 transition <?= $selected === $type ? "bg-yellow-400 text-black border-yellow-400" : "border-neutral-600 text-neutral-300 hover:border-yellow-400 hover:text-yellow-400" ?>"><span><?= $type ?></span></a>
     <?php endforeach; ?>
 </nav>
 
 <div class="grid grid-cols-1 <?= $selected === "All" ? "lg:grid-cols-2" : "" ?> gap-6 mb-6">
     <?php foreach ($visibleGroups as $groupType => $group): ?>
-        <section class="bg-stone-900 border border-stone-700 rounded-3xl p-6 sm:p-8">
-            <h3 class="text-center text-2xl font-black uppercase tracking-widest text-amber-400"><?= $group["title"] ?></h3>
-            <p class="text-center text-xs text-stone-500 mt-1 mb-6"><?= $group["note"] ?></p>
-            <div class="divide-y divide-stone-800">
+        <section class="cut edge bg-neutral-900 p-6 sm:p-8 pl-8 sm:pl-10">
+            <div class="flex items-center gap-3">
+                <h3 class="skew-box font-display text-2xl bg-yellow-400 text-black px-4"><span><?= $group["title"] ?></span></h3>
+                <div class="flex-1 h-px bg-neutral-700"></div>
+            </div>
+            <p class="font-tech text-xs text-neutral-500 mt-2 mb-4"><?= strtoupper($group["note"]) ?></p>
+            <div class="divide-y divide-neutral-800">
                 <?php foreach ($menu as $entry): ?>
                     <?php
                     if ($entry["category"] !== $groupType) {
@@ -86,29 +89,32 @@ require 'header.php';
                     }
                     if ($entry["stock"] === 0) {
                         $label = "Out of Stock";
-                        $color = "text-red-400";
+                        $color = "bg-red-500 text-black";
                     } elseif ($entry["stock"] <= 5) {
                         $label = "Low Stock";
-                        $color = "text-amber-300";
+                        $color = "bg-yellow-400 text-black";
                     } else {
                         $label = "In Stock";
-                        $color = "text-green-400";
+                        $color = "bg-lime-400 text-black";
                     }
                     ?>
                     <div class="py-4 flex justify-between gap-4 <?= $entry["stock"] === 0 ? "opacity-50" : "" ?>">
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
-                                <h4 class="font-bold text-lg"><?= htmlspecialchars($entry["name"]) ?></h4>
+                                <h4 class="font-display text-2xl leading-none"><?= htmlspecialchars($entry["name"]) ?></h4>
                                 <?php if ($entry["bestseller"]): ?>
-                                    <span class="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded bg-amber-400 text-stone-900">Best Seller</span>
+                                    <span class="skew-box font-display text-xs bg-white text-black px-2"><span>Best Seller</span></span>
                                 <?php endif; ?>
                             </div>
-                            <p class="text-sm text-stone-400 mt-1"><?= htmlspecialchars($entry["desc"]) ?></p>
-                            <p class="text-xs font-semibold mt-2 <?= $color ?>"><?= $label ?> &middot; <?= $entry["stock"] ?> left</p>
+                            <p class="font-tech text-xs text-neutral-400 mt-2"><?= htmlspecialchars($entry["desc"]) ?></p>
+                            <div class="mt-3 flex items-center gap-2">
+                                <span class="skew-box font-display text-xs px-2 <?= $color ?>"><span><?= $label ?></span></span>
+                                <span class="font-tech text-xs text-neutral-500"><?= $entry["stock"] ?> LEFT</span>
+                            </div>
                         </div>
-                        <div class="text-right shrink-0">
-                            <p class="text-sm text-stone-400">16 oz <span class="font-bold text-amber-400"><?= formatPeso($entry["price"]) ?></span></p>
-                            <p class="text-sm text-stone-400 mt-1">22 oz <span class="font-bold text-amber-400"><?= formatPeso($entry["price22"]) ?></span></p>
+                        <div class="text-right shrink-0 font-tech text-sm">
+                            <p class="text-neutral-500">16 OZ <span class="text-yellow-400 font-bold"><?= formatPeso($entry["price"]) ?></span></p>
+                            <p class="text-neutral-500 mt-1">22 OZ <span class="text-yellow-400 font-bold"><?= formatPeso($entry["price22"]) ?></span></p>
                         </div>
                     </div>
                 <?php endforeach; ?>
@@ -117,13 +123,16 @@ require 'header.php';
     <?php endforeach; ?>
 </div>
 
-<section class="bg-stone-900 border border-stone-700 rounded-3xl p-6 sm:p-8">
-    <h3 class="text-center text-2xl font-black uppercase tracking-widest text-amber-400">Add-ons</h3>
-    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-10 divide-y divide-stone-800 sm:divide-y-0">
+<section class="cut edge bg-neutral-900 p-6 sm:p-8 pl-8 sm:pl-10">
+    <div class="flex items-center gap-3">
+        <h3 class="skew-box font-display text-2xl bg-yellow-400 text-black px-4"><span>Add-ons</span></h3>
+        <div class="flex-1 h-px bg-neutral-700"></div>
+    </div>
+    <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-10">
         <?php foreach ($addons as $addon): ?>
-            <div class="flex justify-between py-3 sm:border-b sm:border-stone-800">
-                <span><?= htmlspecialchars($addon["name"]) ?></span>
-                <span class="font-bold text-amber-400">+<?= formatPeso($addon["price"]) ?></span>
+            <div class="flex justify-between py-3 border-b border-neutral-800 font-tech text-sm">
+                <span class="text-neutral-300"><?= strtoupper(htmlspecialchars($addon["name"])) ?></span>
+                <span class="text-yellow-400 font-bold">+<?= formatPeso($addon["price"]) ?></span>
             </div>
         <?php endforeach; ?>
     </div>

@@ -13,9 +13,10 @@
             pointer-events: auto;
         }
     </style>
-    <footer id="site-footer" class="fixed bottom-0 inset-x-0 z-20 bg-stone-900 border-t-4 border-amber-400 text-stone-400 text-sm">
-        <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-1">
-            <p>Made by Nethaniel Acebes</p>
+    <footer id="site-footer" class="fixed bottom-0 inset-x-0 z-20 bg-black">
+        <div class="hazard h-2"></div>
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-1 font-tech text-xs sm:text-sm text-neutral-400">
+            <p>MADE BY <span class="text-yellow-400">NETHANIEL ACEBES</span></p>
             <p>&copy; <?= date('Y') ?> <?= htmlspecialchars($cafeName) ?></p>
         </div>
     </footer>
