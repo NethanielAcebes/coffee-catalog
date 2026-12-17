@@ -41,6 +41,18 @@
             display: inline-block;
             transform: skewX(14deg);
         }
+        #menu-content {
+            animation: fadeIn 0.6s ease backwards;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        #menu-content.fade-out {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body class="text-stone-100 min-h-screen flex flex-col">

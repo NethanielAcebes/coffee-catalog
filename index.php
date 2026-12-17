@@ -69,10 +69,11 @@ require 'header.php';
 
 <nav class="flex justify-center gap-4 mb-10">
     <?php foreach ($types as $type): ?>
-        <a href="?type=<?= $type ?>" class="skew-box font-display text-lg px-7 py-1 border-2 transition <?= $selected === $type ? "bg-yellow-400 text-black border-yellow-400" : "border-neutral-600 text-neutral-300 hover:border-yellow-400 hover:text-yellow-400" ?>"><span><?= $type ?></span></a>
+        <a href="?type=<?= $type ?>" data-tab class="skew-box font-display text-lg px-7 py-1 border-2 transition <?= $selected === $type ? "bg-yellow-400 text-black border-yellow-400" : "border-neutral-600 text-neutral-300 hover:border-yellow-400 hover:text-yellow-400" ?>"><span><?= $type ?></span></a>
     <?php endforeach; ?>
 </nav>
 
+<div id="menu-content">
 <div class="grid grid-cols-1 <?= $selected === "All" ? "lg:grid-cols-2" : "" ?> gap-6 mb-6">
     <?php foreach ($visibleGroups as $groupType => $group): ?>
         <section class="cut edge bg-neutral-900 p-6 sm:p-8 pl-8 sm:pl-10">
@@ -103,7 +104,7 @@ require 'header.php';
                             <div class="flex flex-wrap items-center gap-2">
                                 <h4 class="font-display text-2xl leading-none"><?= htmlspecialchars($entry["name"]) ?></h4>
                                 <?php if ($entry["bestseller"]): ?>
-                                    <span class="skew-box font-display text-xs bg-white text-black px-2"><span>Best Seller</span></span>
+                                    <span class="skew-box font-display text-xs bg-cyan-400 text-black px-2 shadow-[0_0_12px_rgba(34,211,238,0.7)]"><span>Best Seller</span></span>
                                 <?php endif; ?>
                             </div>
                             <p class="font-tech text-xs text-neutral-400 mt-2"><?= htmlspecialchars($entry["desc"]) ?></p>
@@ -137,5 +138,6 @@ require 'header.php';
         <?php endforeach; ?>
     </div>
 </section>
+</div>
 
 <?php require 'footer.php'; ?>
