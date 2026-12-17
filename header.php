@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= htmlspecialchars($siteTitle) ?></title>
+    <title><?= htmlspecialchars($title) ?></title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -59,17 +59,17 @@
     <div class="sticky top-0 z-30 shadow-lg shadow-black">
         <header class="bg-black">
             <div class="max-w-5xl mx-auto px-4 py-3 text-center">
-                <h1 class="skew-box font-display text-4xl text-yellow-400 bg-black px-3"><span><?= htmlspecialchars($cafeName) ?></span></h1>
+                <h1 class="skew-box font-display text-4xl text-yellow-400 bg-black px-3"><span><?= htmlspecialchars($shop) ?></span></h1>
             </div>
             <div class="hazard h-2"></div>
         </header>
         <div class="bg-neutral-900 border-b border-neutral-800">
             <div class="max-w-5xl mx-auto px-4 py-2 flex flex-wrap justify-center gap-x-6 gap-y-1 font-tech text-xs sm:text-sm text-neutral-400">
-                <span>DRINKS <strong class="text-yellow-400"><?= $stats["products"] ?></strong></span>
+                <span>DRINKS <strong class="text-yellow-400"><?= $summary["drinks"] ?></strong></span>
                 <span class="text-neutral-700">//</span>
-                <span>TOTAL AVAILABLE ITEMS <strong class="text-yellow-400"><?= $stats["unitsLeft"] ?></strong></span>
+                <span>TOTAL AVAILABLE ITEMS <strong class="text-yellow-400"><?= $summary["available"] ?></strong></span>
                 <span class="text-neutral-700">//</span>
-                <span>LOW OR OUT OF STOCK <strong class="text-yellow-400"><?= $stats["needRestock"] ?></strong></span>
+                <span>LOW OR OUT OF STOCK <strong class="text-yellow-400"><?= $summary["low"] ?></strong></span>
             </div>
         </div>
     </div>
